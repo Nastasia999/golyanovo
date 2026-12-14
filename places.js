@@ -67,15 +67,20 @@ window.atlas = {
     {
       id: 'church', theme: 'street', title: 'Ворота храма',
       coordinate: [37.814068,55.818372], offset: [18,2], address: 'Байкальская улица, 37А',
+      photo: {
+        src: 'assets/places/church.webp', alt: 'Ворота храма Зосимы и Савватия и фрагмент колокольни',
+        credit: 'Lodo27, 2009', source: 'https://commons.wikimedia.org/?curid=6901141',
+        license: 'общественное достояние', licenseUrl: 'https://commons.wikimedia.org/?curid=6901141#Licensing',
+      },
       text: 'Каменный храм Зосимы и Савватия построили в 1842 году. В состав охраняемого ансамбля входят ворота с фрагментом ограды конца XIX века. Это одна из примет бывшего села среди позднейшей застройки.',
       sources: [['Акт историко-культурной экспертизы','https://www.mos.ru/upload/documents/files/6450/AktGolyanovomkr345doroga_3009.pdf#page=36']],
     },
     {
-      id: 'ussuriyskaya', theme: 'street', title: 'Уссурийская и Сахалинская',
-      coordinate: [37.816455,55.823383], offset: [-6,-24], address: 'Пересечение Уссурийской и Сахалинской',
-      text: 'Река Уссури и остров Сахалин оказались по соседству на табличках одного района. В подборке местного Telegram-канала Уссурийская — один из самых частых адресных ориентиров.',
-      roads: ['Уссурийская улица', 'Сахалинская улица', 'Хабаровская улица'],
-      sources: [['Справочник названий улиц Москвы','https://ru.djvu.online/file/Dpi5haexEqXmI'],['Данные команды о местных пабликах','#sources']],
+      id: 'ussuriyskaya', theme: 'street', title: 'Уссурийская и Хабаровская',
+      coordinate: [37.825112,55.823386], offset: [36,13], address: 'Хабаровская улица · у восточного конца Уссурийской',
+      text: 'На соседних табличках встречаются река Уссури и Хабаровск. В подборке местного Telegram-канала Уссурийская — один из самых частых адресных ориентиров.',
+      roads: ['Уссурийская улица', 'Хабаровская улица'],
+      sources: [['Участок Хабаровской на OpenStreetMap','https://www.openstreetmap.org/way/1419392040'],['Справочник названий улиц Москвы','https://ru.djvu.online/file/Dpi5haexEqXmI'],['Данные команды о местных пабликах','#sources']],
     },
     {
       id: 'pigeons', theme: 'street', title: 'Голубятни на Красноярской',
@@ -87,11 +92,21 @@ window.atlas = {
     {
       id: 'pond', theme: 'anchor', title: 'Гольяновский пруд',
       coordinate: [37.806313,55.821451], address: 'Гольяновский парк · Уральская и Алтайская',
+      photo: {
+        src: 'assets/pond.webp', alt: 'Гольяновский пруд, дорожки вокруг него и соседние жилые кварталы',
+        credit: 'mos.ru, 2021', source: 'https://www.mos.ru/news/item/98448073/',
+        license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      },
       text: 'Пруд устроили в пойме Сосенки. В интервью команды он выделяется как главная доминанта района. В местной подборке Telegram это самый частый из показанных на слайде ориентиров. На воду можно смотреть со смотровых площадок, обновлённых в 2021 году.',
       sources: [['История пруда','https://www.mos-gaz.ru/press-service/news-moscow/2021/09/07/5964'],['Благоустройство парка','https://www.mos-gaz.ru/press-service/news-moscow/2021/11/05/6108'],['Данные команды об интервью и пабликах','#sources']],
     },
     {
       id: 'terminal', theme: 'anchor', title: '«Щёлковский»',
+      photo: {
+        src: 'assets/places/terminal.webp', alt: 'Здание комплекса «Щёлковский» и Центрального автовокзала со стороны Щёлковского шоссе',
+        credit: 'Kirill1337leet, 2021', source: 'https://commons.wikimedia.org/?curid=106422009',
+        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
       coordinate: [37.800948,55.811037], offset: [-10,10], address: 'Щёлковское шоссе, 75',
       text: 'ТРЦ и автовокзал «Центральный» открылись в 2020 году на месте автовокзала 1971 года. Автобусы поднимаются по эстакаде к перронам шестого этажа.',
       sources: [['Архив открытия ТРЦ','https://schelkovsky-trc.ru/press/kompleks-shchelkovskiy-otkrylsya-dlya-posetiteley'],['Транспортный портал Москвы','https://transport.mos.ru/mostrans/all_news/129558']],
@@ -106,12 +121,22 @@ window.atlas = {
     {
       id: 'babaevka', theme: 'anchor', title: 'Бабаевский пруд («Бабаевка»)',
       coordinate: [37.8083,55.83073], address: 'Курганская улица · край Лосиного Острова',
+      photo: {
+        src: 'assets/places/babaevka.webp', alt: 'Бабаевский пруд, заросший берег и жилой дом на заднем плане',
+        credit: 'Anatolich1, 2013', source: 'https://commons.wikimedia.org/?curid=27834569',
+        license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+      },
       text: 'Водоём у леса возник на месте карьера кирпичного завода. В местном Telegram Бабаевка — ориентир для прогулок и бытовых сообщений, вплоть до объявлений о потерянной игрушке. Так же горожане называют пруд в районной прессе.',
       sources: [['Metro об истории карьера','https://www.gazetametro.ru/legacy/articles/zhiteli-goljanovo-pytajutsja-spasti-babaevskij-prud-20-01-2020'],['Название «Бабаевка» в районном канале','https://t.me/golianovo_news/1410']],
     },
     {
       id: 'cyclone', theme: 'anchor', title: 'ЦНИИ «Циклон»',
       coordinate: [37.804134,55.811988], offset: [0,-32], address: 'Щёлковское шоссе, 77 · ориентир по адресу',
+      photo: {
+        src: 'assets/places/cyclone.webp', alt: 'Многоэтажный корпус ЦНИИ «Циклон» со стороны Щёлковского шоссе',
+        credit: 'Lodo, 2010', source: 'https://commons.wikimedia.org/?curid=10682530',
+        license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', portrait: true,
+      },
       text: 'Институт вырос из советского бюро, которое занималось применением полупроводниковых приборов. В 1973 году бюро преобразовали в научно-исследовательский институт. Через год он получил название «Циклон».',
       sources: [['История института в архивном путеводителе','https://guides.rusarchives.ru/funds/147/centralnyy-nauchno-issledovatelskiy-institut-ciklon-cnii-ciklon-gosudarstvennogo-komiteta'],['Адрес в решении Мосгоризбиркома','https://www.mosgorizbirkom.ru/documents/7705/CustomDocument_7705.pdf#page=5']],
     },
@@ -137,6 +162,11 @@ window.atlas = {
     {
       id: 'castle', theme: 'anchor', title: '«Замок» у пруда',
       coordinate: [37.800803,55.821591], offset: [-14,0], address: 'Уральская улица, вл. 16 · «Московские сезоны»',
+      photo: {
+        src: 'assets/places/castle.webp', alt: 'Фестивальная площадка у Гольяновского пруда с башенками и зубчатыми стенами',
+        credit: 'Максима Мишина / mos.ru, 2020', source: 'https://www.mos.ru/mayor/media/photo/7564057/',
+        license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      },
       text: 'На фестивальной площадке с башенками летом открывают бассейн. В районном Telegram его назвали «Гольяновским морем». Это один из примеров того, как местные публикации придумывают свои имена для знакомых мест.',
       sources: [['Муниципальная публикация о летней площадке','https://golyanovo.org/novosti/leto-v-moskve-v-golyanovo-otkroyutsya-novye-ploshhadki-festivalya/'],['Фестивальная площадка на OpenStreetMap','https://www.openstreetmap.org/way/761464401'],['Данные команды о местных пабликах','#sources']],
     },
@@ -145,6 +175,48 @@ window.atlas = {
       coordinate: [37.768266,55.807436], address: 'Щёлковское шоссе, 19 · точка съёмки',
       text: 'В местном Telegram опубликовали вид на НИИ «Дельта», снятый в августе 1990 года с балкона дома № 19. Архивный кадр показывает, как с годами менялся знакомый жителям вид на Щёлковское шоссе.',
       sources: [['Архивная фотография в районном канале','https://t.me/golianovo_news/7175'],['Дом № 19 на OpenStreetMap','https://www.openstreetmap.org/way/29694685']],
+    },
+    {
+      id: 'kamchatskaya', theme: 'street', title: 'Камчатская улица',
+      coordinate: [37.818263,55.82867], offset: [11,-11], address: 'Камчатская улица · участок между Сахалинской и Хабаровской',
+      text: 'Названа по полуострову Камчатка. От Уральской улица идёт на север, затем поворачивает на восток к Хабаровской.',
+      roads: ['Камчатская улица'],
+      sources: [['Справочник названий улиц Москвы','https://ru.djvu.online/file/Dpi5haexEqXmI'],['Камчатская улица на OpenStreetMap','https://www.openstreetmap.org/?mlat=55.82867&mlon=37.818263#map=17/55.82867/37.818263']],
+    },
+    {
+      id: 'uralskaya', theme: 'street', title: 'Уральская улица',
+      coordinate: [37.798277,55.816214], offset: [-23,6], address: 'Уральская улица · севернее площади Белы Куна',
+      text: 'Здесь географический ряд начинается с Уральских гор. Улица связывает Щёлковское шоссе, площадь Белы Куна и кварталы к западу от пруда.',
+      roads: ['Уральская улица'],
+      sources: [['Справочник названий улиц Москвы','https://ru.djvu.online/file/Dpi5haexEqXmI']],
+    },
+    {
+      id: 'amurskaya', theme: 'street', title: 'Амурская улица',
+      coordinate: [37.773535,55.811296], offset: [-4,-10], address: 'Амурская улица · западная часть района',
+      text: 'Амурская названа по дальневосточной реке. Она тянется вдоль Щёлковского шоссе к Уральской улице.',
+      roads: ['Амурская улица'],
+      sources: [['Городская экспертиза об истории улицы','https://www.mos.ru/upload/documents/files/5003/AktAmyrskaya32kopiya.pdf#page=3']],
+    },
+    {
+      id: 'krasnoyarskaya', theme: 'street', title: 'Красноярская улица',
+      coordinate: [37.835468,55.815852], address: 'Красноярская улица · участок к северу от Щёлковского шоссе',
+      text: 'Название отсылает к Красноярску. На северном участке улицы, ближе к МКАД, находятся пруды и спортивный бульвар.',
+      roads: ['Красноярская улица'],
+      sources: [['История названий улиц Гольянова','https://komisioner.ru/stati/golyanovo-rayon/'],['Сообщение об открытии спортивного бульвара','https://golyanovo.org/novosti/sportivnyj-bulvar-na-krasnoyarskoj-ulicze-oficzialno-otkryt/']],
+    },
+    {
+      id: 'kurganskaya', theme: 'street', title: 'Курганская улица',
+      coordinate: [37.813275,55.829637], address: 'Курганская улица · к востоку от Бабаевки',
+      text: 'Улица носит имя Кургана. На северной стороне жилого массива она проходит у леса и Бабаевского пруда.',
+      roads: ['Курганская улица'],
+      sources: [['История названия Курганской улицы','https://plusnin1975.blogspot.com/2016/10/blog-post_134.html'],['Курганская улица на OpenStreetMap','https://www.openstreetmap.org/?mlat=55.829637&mlon=37.813275#map=17/55.829637/37.813275']],
+    },
+    {
+      id: 'sakhalinskaya', theme: 'street', title: 'Сахалинская улица',
+      coordinate: [37.816674,55.826355], address: 'Сахалинская улица · между Уссурийской и Камчатской',
+      text: 'Улица названа по острову Сахалин. От Уссурийской она уходит на север, пересекает Камчатскую и заканчивается у Курганской.',
+      roads: ['Сахалинская улица'],
+      sources: [['Справочник названий улиц Москвы','https://ru.djvu.online/file/Dpi5haexEqXmI'],['Сахалинская улица на OpenStreetMap','https://www.openstreetmap.org/?mlat=55.826355&mlon=37.816674#map=17/55.826355/37.816674']],
     },
   ],
 };

@@ -142,6 +142,10 @@ h2 { font-size: clamp(34px, 4vw, 62px); }
 .place-card .eyebrow { color: var(--topic); letter-spacing: .08em; }
 .place-card h3 { margin: 18px 0 11px; font-size: clamp(26px, 3vw, 40px); overflow-wrap: anywhere; }
 .place-address { margin: 0; font-size: .82rem; font-weight: 800; color: var(--topic); }
+.place-photo { margin: 16px 0 0; }
+.place-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: var(--paper); }
+.place-photo--portrait img { aspect-ratio: 4 / 5; max-height: 275px; object-fit: contain; }
+.place-photo figcaption { margin-top: 6px; color: var(--muted); font-size: .7rem; line-height: 1.45; }
 .place-text { margin: 20px 0; font-size: .93rem; line-height: 1.62; }
 .place-source { display: list-item; margin: 6px 0 0 13px; color: var(--topic); font-size: .78rem; font-weight: 800; }
 .place-picker { padding: 15px 13px; background: var(--paper); border-top: 1px solid var(--line); }

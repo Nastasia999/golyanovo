@@ -144,11 +144,11 @@
     stroke(boundary, '#f3efe6', 3.75);
     stroke(boundary, '#2e4a35', 1.75, [5, 4]);
 
-    const streetColor = state.topic === 'street' ? '#3d7759b0' : '#3d77597a';
-    const highlighted = state.topic === 'street' ? visiblePlaces() : [state.place];
-    for (const place of highlighted) {
-      for (const name of place.roads || []) stroke(roads[name] || [], streetColor, 3.1);
+    if (state.topic === 'street') {
+      const streetNames = new Set(visiblePlaces().flatMap((place) => place.roads || []));
+      for (const name of streetNames) stroke(roads[name] || [], '#3d775985', 2.6);
     }
+    for (const name of state.place.roads || []) stroke(roads[name] || [], '#2e4a35', 3.2);
     const boulevard = places.find((place) => place.id === 'boulevard');
     if (state.topic !== 'history') {
       stroke([['LineString', boulevard.line]], '#2f6f7e', 2.3);
@@ -167,6 +167,8 @@
     }
     if (width > 550 || isDetailed) {
       label(['Байкальская'], [37.7914,55.81535], '#62574d', 11, 500, .12);
+      label(['Камчатская'], [37.8202,55.83025], '#2e4a35', 11, 600);
+      label(['Хабаровская'], [37.8273,55.82595], '#2e4a35', 11, 600, -1.45);
       label(['МКАД'], [37.8432,55.8168], '#62574d', 11, 600, -.99);
     }
 
@@ -200,6 +202,27 @@
     requestAnimationFrame(render);
   }
 
+  function createPlacePhoto(photo) {
+    const figure = document.createElement('figure');
+    figure.className = 'place-photo';
+    figure.classList.toggle('place-photo--portrait', Boolean(photo.portrait));
+    const image = document.createElement('img');
+    image.src = photo.src;
+    image.alt = photo.alt;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const caption = document.createElement('figcaption');
+    const original = document.createElement('a');
+    original.href = photo.source;
+    original.textContent = 'Фото ' + photo.credit;
+    const license = document.createElement('a');
+    license.href = photo.licenseUrl;
+    license.textContent = photo.license;
+    caption.append(original, ' · ', license);
+    figure.append(image, caption);
+    return figure;
+  }
+
   function setCard(place) {
     card.className = 'place-card ' + place.theme;
     const meta = document.createElement('p');
@@ -221,7 +244,9 @@
       link.textContent = label + ' ↗';
       return link;
     });
-    card.replaceChildren(meta, title, address, story, ...sources);
+    const content = [meta, title, address];
+    if (place.photo) content.push(createPlacePhoto(place.photo));
+    card.replaceChildren(...content, story, ...sources);
     select.value = place.id;
   }
 

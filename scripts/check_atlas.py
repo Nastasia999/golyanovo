@@ -87,16 +87,31 @@ def exercise(socket, screenshot):
     open_atlas()
     assert evaluate('document.querySelector(".hero-image img").naturalWidth') > 900
     assert evaluate('document.fonts.ready.then(() => document.fonts.check("800 32px Manrope", "Гольяново"))')
-    assert evaluate('document.querySelectorAll(".map-marker:not([hidden])").length') == 17
+    assert evaluate('document.querySelectorAll(".map-marker:not([hidden])").length') == 23
     assert evaluate('document.querySelectorAll(".zone-card").length') == 4
-    assert evaluate('document.querySelector("#place-select").options.length') == 17
+    assert evaluate('document.querySelector("#place-select").options.length') == 23
     assert evaluate('window.mapData.layers.water.length') >= 15
-    for theme, count in [('history', 4), ('street', 6), ('anchor', 7), ('all', 17)]:
+    for theme, count in [('history', 4), ('street', 12), ('anchor', 7), ('all', 23)]:
         evaluate(f'document.querySelector("[data-filter={theme}]").click()')
         settle()
         assert evaluate('document.querySelector("#place-select").length') == count
     evaluate('document.querySelector(".map-marker.anchor").click()')
     assert evaluate('document.querySelector("#place-select").value') == 'pond'
+    photo_ids = evaluate('window.atlas.places.filter(place => place.photo).map(place => place.id)')
+    assert {'pond', 'terminal', 'church', 'babaevka', 'castle', 'cyclone'} <= set(photo_ids)
+    for place_id in photo_ids:
+        evaluate(f'''(() => {{
+            const picker = document.querySelector('#place-select');
+            picker.value = {json.dumps(place_id)};
+            picker.dispatchEvent(new Event('change'));
+        }})()''')
+        assert evaluate('''(() => {
+            const image = document.querySelector('.place-photo img');
+            image.loading = 'eager';
+            return image.decode().then(() => image.naturalWidth >= 600 && Boolean(image.alt));
+        })()''')
+        assert evaluate('document.querySelectorAll(".place-photo figcaption a").length') == 2
+    evaluate('document.querySelector(".map-marker.anchor").click()')
     evaluate('document.querySelector("#next-place").click()')
     assert evaluate('document.querySelector("#place-select").value') == 'terminal'
     cyclone_marker = 'document.querySelector(\'.map-marker.anchor[aria-label="ЦНИИ «Циклон»"]\')'
@@ -145,7 +160,14 @@ def exercise(socket, screenshot):
     resize(390, 844, True)
     open_atlas()
     assert evaluate('document.documentElement.scrollWidth === window.innerWidth')
-    assert evaluate('document.querySelector("#place-select").length') == 17
+    assert evaluate('document.querySelector("#place-select").length') == 23
+    evaluate('document.querySelector("a[data-place=kamchatskaya]").click()')
+    settle()
+    assert evaluate('document.querySelector("#place-card h3").textContent') == 'Камчатская улица'
+    assert not evaluate('document.querySelector(".map-marker[aria-pressed=true]").hidden')
+    assert evaluate('document.querySelector(".place-photo") === null')
+    evaluate('document.querySelector("a[data-place=ussuriyskaya]").click()')
+    assert evaluate('document.querySelector("#place-card h3").textContent') == 'Уссурийская и Хабаровская'
     evaluate('''const picker = document.querySelector('#place-select');
                 picker.value = 'cyclone'; picker.dispatchEvent(new Event('change'));''')
     settle()
