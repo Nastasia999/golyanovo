@@ -87,11 +87,11 @@ def exercise(socket, screenshot):
     open_atlas()
     assert evaluate('document.querySelector(".hero-image img").naturalWidth') > 900
     assert evaluate('document.fonts.ready.then(() => document.fonts.check("800 32px Manrope", "Гольяново"))')
-    assert evaluate('document.querySelectorAll(".map-marker:not([hidden])").length') == 12
+    assert evaluate('document.querySelectorAll(".map-marker:not([hidden])").length') == 17
     assert evaluate('document.querySelectorAll(".zone-card").length') == 4
-    assert evaluate('document.querySelector("#place-select").options.length') == 12
+    assert evaluate('document.querySelector("#place-select").options.length') == 17
     assert evaluate('window.mapData.layers.water.length') >= 15
-    for theme, count in [('history', 3), ('street', 4), ('anchor', 5), ('all', 12)]:
+    for theme, count in [('history', 4), ('street', 6), ('anchor', 7), ('all', 17)]:
         evaluate(f'document.querySelector("[data-filter={theme}]").click()')
         settle()
         assert evaluate('document.querySelector("#place-select").length') == count
@@ -120,10 +120,32 @@ def exercise(socket, screenshot):
     settle()
     assert evaluate('document.querySelector("#show-zones").checked')
     assert evaluate('document.querySelectorAll(".zone-card[aria-pressed=true]").length') == 1
+    evaluate('document.querySelector("[data-map-action=reset]").click()')
+    settle()
+    assert evaluate('document.querySelector("#mental-edges-note").hidden')
+    canvas_image = 'document.querySelector("#cartography").toDataURL()'
+    base_map = evaluate(canvas_image)
+    evaluate('document.querySelector("#show-mental-edges").click()')
+    settle()
+    assert not evaluate('document.querySelector("#mental-edges-note").hidden')
+    assert evaluate(canvas_image) != base_map
+    evaluate('document.querySelector("#show-mental-edges").click()')
+    settle()
+    assert evaluate('document.querySelector("#mental-edges-note").hidden')
+    assert evaluate(canvas_image) == base_map
+
+    evaluate('document.querySelector("[data-filter=history]").click()')
+    for place in ('castle', 'metro', 'altayskaya', 'green-moose', 'delta-view'):
+        evaluate(f'document.querySelector("a[data-place={place}]").click()')
+        settle()
+        assert evaluate('document.querySelector("#place-select").value') == place
+        assert evaluate('document.querySelector(".map-marker[aria-pressed=true]").hidden') is False
+    assert evaluate('document.activeElement.matches("#place-card h3")')
+
     resize(390, 844, True)
     open_atlas()
     assert evaluate('document.documentElement.scrollWidth === window.innerWidth')
-    assert evaluate('document.querySelector("#place-select").length') == 12
+    assert evaluate('document.querySelector("#place-select").length') == 17
     evaluate('''const picker = document.querySelector('#place-select');
                 picker.value = 'cyclone'; picker.dispatchEvent(new Event('change'));''')
     settle()

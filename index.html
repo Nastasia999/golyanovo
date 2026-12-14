@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f2e9">
-  <meta name="description" content="Карта Гольянова. Местные улицы, криминальная репутация и городские доминанты на востоке Москвы.">
+  <meta name="theme-color" content="#f1ede2">
+  <meta name="description" content="Интерактивный атлас Гольянова. Пруд и лес, местные названия, дворовые ориентиры и образ района в медиа.">
   <title>Гольяново — карта района</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="assets/map-data.js"></script>
@@ -17,7 +17,7 @@
     <a class="wordmark" href="#top" aria-label="Гольяново, начало страницы"><span class="fish" aria-hidden="true"><i></i><i></i></span> АТЛАС РАЙОНА</a>
     <nav aria-label="Разделы">
       <a href="#map">Карта</a>
-      <a href="#archive">Истории</a>
+      <a href="#archive">Образ района</a>
       <a href="#sources">Источники</a>
     </nav>
   </header>
@@ -26,7 +26,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="signal" aria-hidden="true"></span> МОСКВА · ВОСТОЧНЫЙ ОКРУГ</p>
         <h1 id="title">Гольяново<span>.</span></h1>
-        <p class="hero-lede">Дальневосточные названия, память о девяностых и новые места встречи у МКАД.</p>
+        <p class="hero-lede">Свой район у пруда и леса. Каким Гольяново видят местные жители и как о нём рассказывают за его пределами?</p>
         <a class="primary" href="#map">Открыть карту <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="hero-image">
@@ -38,7 +38,7 @@
     <section class="map-section wrap" id="map" aria-labelledby="map-title">
       <div class="section-head">
         <h2 id="map-title">Карта района</h2>
-        <p>Выберите тему и откройте точку на карте.</p>
+        <p>Гольяновский пруд — главный ориентир в интервью команды. От него можно перейти к дворам, шоссе и лесному краю.</p>
       </div>
       <div class="map-layout">
         <div class="map-main">
@@ -47,7 +47,7 @@
               <button type="button" class="filter" data-filter="all" aria-pressed="true">Все места</button>
               <button type="button" class="filter" data-filter="history" aria-pressed="false"><i class="swatch history"></i> Память и репутация</button>
               <button type="button" class="filter" data-filter="street" aria-pressed="false"><i class="swatch street"></i> Свои улицы</button>
-              <button type="button" class="filter" data-filter="anchor" aria-pressed="false"><i class="swatch anchor"></i> Доминанты</button>
+              <button type="button" class="filter" data-filter="anchor" aria-pressed="false"><i class="swatch anchor"></i> Вода и ориентиры</button>
             </div>
           </div>
           <div class="map-frame">
@@ -64,9 +64,13 @@
             </div>
             <div class="map-bottom">
               <button type="button" class="plain" data-map-action="reset">Весь район <span aria-hidden="true">↗</span></button>
-              <label class="zone-toggle"><input type="checkbox" id="show-zones" checked> Показать зоны</label>
+              <fieldset class="map-layers" aria-label="Слои карты">
+                <label class="zone-toggle"><input type="checkbox" id="show-zones" checked> Авторские зоны</label>
+                <label class="zone-toggle"><input type="checkbox" id="show-mental-edges" aria-describedby="mental-edges-note"> Ментальные границы</label>
+              </fieldset>
             </div>
           </div>
+          <p id="mental-edges-note" class="map-note" hidden><span class="line-key" aria-hidden="true"></span> МКАД, Щёлковское шоссе, Уральская и кромка Лосиного Острова — ориентиры из презентации. Отмечены условные участки.</p>
         </div>
         <aside class="map-aside" aria-label="Карточки мест">
           <div id="place-card" class="place-card" aria-live="polite"></div>
@@ -92,38 +96,37 @@
 
     <section class="archive wrap" id="archive" aria-labelledby="archive-title">
       <div class="section-head">
-        <h2 id="archive-title">Истории места</h2>
-        <p>Газетная хроника, уличные находки и места, где район меняется.</p>
+        <h2 id="archive-title">Образ района</h2>
       </div>
       <div class="stories">
-        <article class="story story-history">
-          <p class="eyebrow"><i class="swatch history"></i> ПАМЯТЬ И РЕПУТАЦИЯ</p>
-          <h3>Как закрепился ярлык</h3>
-          <p>В 1990-х «Коммерсантъ» писал об измайловско-гольяновской группировке. В 2014-м московские СМИ перепечатали зарубежный туристический антирейтинг. Так образ «опасного района» получил новую жизнь.</p>
-          <p><strong>Версия о расселении.</strong> Документов о том, что Гольяново целенаправленно заселяли бывшими заключёнными, в открытых источниках не найдено. Версия остаётся частью устных рассказов о районе.</p>
+        <article class="story story-anchor">
+          <p class="eyebrow">ИЗНУТРИ</p>
+          <h3>Свой район у воды</h3>
+          <p>В местных пабликах Гольяновский пруд связан с детством и прогулками. Бабаевский пруд называют Бабаевкой и используют это имя как ориентир. «Гольяновским морем» автор одного из постов назвал открытый бассейн у «замка».</p>
           <div class="story-links">
-            <a href="https://www.kommersant.ru/doc/106158">Хроника 1995 года ↗</a>
+            <a href="#map" data-place="pond">Гольяновский пруд ↗</a>
+            <a href="#map" data-place="babaevka">Бабаевка ↗</a>
+            <a href="#map" data-place="castle">«Замок» и бассейн ↗</a>
+          </div>
+        </article>
+        <article class="story story-history">
+          <p class="eyebrow">СНАРУЖИ</p>
+          <h3>От «страны чудес» к «Мальдивам»</h3>
+          <p>Хроника 1990-х и туристический антирейтинг 2014 года закрепили репутацию Гольянова в медиа. В более свежей подборке внешних каналов рядом с этой легендой появляются стройка метро, лось и сравнения пруда с курортом.</p>
+          <p>Рассказы о целенаправленном расселении бывших заключённых пока остаются устной версией. В интервью команды жители говорят о криминальной славе в том числе с иронией.</p>
+          <div class="story-links">
+            <a href="#map" data-place="metro">Стройка метро ↗</a>
             <a href="https://www.m24.ru/articles/14052014/44737">Публикация 2014 года ↗</a>
           </div>
         </article>
         <article class="story story-street">
-          <p class="eyebrow"><i class="swatch street"></i> СВОИ УЛИЦЫ</p>
+          <p class="eyebrow">НА УЛИЦАХ</p>
           <h3>География на табличках</h3>
-          <p>Таблички на Байкальской, Уссурийской, Сахалинской и Хабаровской складываются в карту Сибири и Дальнего Востока. На Байкальской за дворами жилых домов сохранились каменный храм и ворота с фрагментом ограды XIX века.</p>
-          <p>У Красноярской другая примета. Рядом с новыми спортивными площадками построили две голубятни, продолжив местную традицию.</p>
+          <p>Уральская, Алтайская, Байкальская и Камчатская связывают соседние кварталы с названиями Урала, Сибири и Дальнего Востока. В жилой сетке выделяются ворота храма на Байкальской, а со стороны шоссе — мозаика старого автовокзала.</p>
           <div class="story-links">
-            <a href="https://ru.djvu.online/file/Dpi5haexEqXmI">Справочник улиц ↗</a>
-            <a href="https://newsvostok.ru/sportivnyj-bulvar-poyavilsya-v-golyanove/">Репортаж с Красноярской ↗</a>
-          </div>
-        </article>
-        <article class="story story-anchor">
-          <p class="eyebrow"><i class="swatch anchor"></i> ДОМИНАНТЫ</p>
-          <h3>От автовокзала до кольцевой</h3>
-          <p>У метро «Щёлковская» автобусы поднимаются по эстакаде к перронам шестого этажа. На восточном фасаде комплекса можно увидеть мозаику «Моя Родина», перенесённую из зала ожидания старого вокзала.</p>
-          <p>На другом краю района спортивный бульвар занимает полосу между Красноярской и МКАД. Там появились памп-трек, площадки для игр и прогулочные дорожки у прудов.</p>
-          <div class="story-links">
-            <a href="https://schelkovsky-trc.ru/press/panno-na-mfk-shchelkovskiy-zashchitili-specialnym-steklom">История мозаики ↗</a>
-            <a href="https://www.sobyanin.ru/blagoustroistvo-2024-vostochnyi-okrug">О благоустройстве ↗</a>
+            <a href="#map" data-place="altayskaya">Алтайская улица ↗</a>
+            <a href="#map" data-place="green-moose">Зелёный лось ↗</a>
+            <a href="#map" data-place="delta-view">Архивный вид на «Дельту» ↗</a>
           </div>
         </article>
       </div>
@@ -133,8 +136,17 @@
       <h2 id="sources-title">Источники и метод</h2>
       <details>
         <summary>Как собрана карта</summary>
-        <p>В основе карты граница района и геоданные OpenStreetMap. Четыре авторские зоны проведены по крупным улицам, краю леса и полосе МКАД. Точки показывают здания, бывшие адреса или репрезентативные участки улиц. Они не описывают точные границы объектов.</p>
-        <p>Исследование основано на городских документах, местной прессе и архивной журналистике. Состояние объектов сверено по открытым публикациям. Полевой обход и интервью для проекта не проводились.</p>
+        <p>Административный контур и подложка взяты из OpenStreetMap. Цветом показаны четыре авторские зоны. Ментальные границы переданы отдельными участками вдоль четырёх ориентиров из презентации команды. Метки отмечают объекты, бывшие адреса и характерные участки улиц.</p>
+        <p>Географию и историю мест уточнили по городским документам, картам и прессе. Выводы о восприятии района взяты из учебной презентации «Брендинг Гольяново».</p>
+      </details>
+      <details>
+        <summary>На чём основаны выводы о восприятии</summary>
+        <ul>
+          <li>ВКонтакте. 149 постов местных пабликов и 151 пост внешних пабликов, отобранных по слову «Гольяново» 2 декабря 2026 года.</li>
+          <li>Telegram. 966 отобранных постов «Гольяново 24/7 • ВАО» за сентябрь 2024 — декабрь 2026 года. В отдельной внешней подборке 49 публикаций из 36 каналов, объединённых в 38 инфоповодов.</li>
+          <li>Исследование команды. 4 глубинных интервью, 8 экспресс-интервью и 9 ментальных карт.</li>
+        </ul>
+        <p>Выводы описывают эти подборки и ответы участников исследования.</p>
       </details>
       <details>
         <summary>Документы, хроника и фото</summary>

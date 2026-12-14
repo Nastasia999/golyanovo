@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const { themes, places, zones } = window.atlas;
+  const { themes, places, zones, mentalEdges } = window.atlas;
   const model = window.mapData;
   const viewport = document.querySelector('#map-viewport');
   const canvas = document.querySelector('#cartography');
@@ -11,6 +11,8 @@
   const filters = [...document.querySelectorAll('.filter')];
   const zoneList = document.querySelector('#zones');
   const toggle = document.querySelector('#show-zones');
+  const mentalToggle = document.querySelector('#show-mental-edges');
+  const mentalNote = document.querySelector('#mental-edges-note');
   const scaleBar = document.querySelector('#map-scale');
   const select = document.querySelector('#place-select');
   const longitudeFactor = Math.cos(55.83 * Math.PI / 180);
@@ -124,15 +126,15 @@
       for (const zone of zones) {
         const shape = [['Polygon', [zone.outline]]];
         fill(shape, zone.tone);
-        if (state.zone === zone.id) stroke(shape, '#583c97aa', 1.35, [4, 4]);
+        if (state.zone === zone.id) stroke(shape, '#34564caa', 1.35, [4, 4]);
       }
       context.restore();
     }
     fill(layers.green, '#b8ccaa65');
     fill(layers.building, '#695b7731');
     fill(layers.sport, '#9cb788a1');
-    fill(layers.water, '#a6c4df');
-    stroke(layers.water, '#6c9cbe66', 1);
+    fill(layers.water, '#a7ccd5');
+    stroke(layers.water, '#43808b88', 1);
     stroke(layers.path, '#fffdf5', .85, [2, 2]);
     stroke(layers.local, '#fffdf7dd', isDetailed ? 2 : 1);
     stroke(layers.main, '#a699a359', isDetailed ? 4.3 : 3.2);
@@ -140,7 +142,7 @@
     stroke(layers.artery, '#aa9aa4a2', isDetailed ? 5.3 : 3.8);
     stroke(layers.artery, '#f9f5ee', isDetailed ? 4 : 2.75);
     stroke(layers.rail, '#6e647f91', 1.25, [2, 3]);
-    stroke(boundary, '#745a9d', 1.65, [5, 4]);
+    stroke(boundary, '#62574d', 1.65, [4, 4]);
 
     const streetColor = state.topic === 'street' ? '#3d7759b0' : '#3d77597a';
     const highlighted = state.topic === 'street' ? visiblePlaces() : [state.place];
@@ -149,7 +151,11 @@
     }
     const boulevard = places.find((place) => place.id === 'boulevard');
     if (state.topic !== 'history') {
-      stroke([['LineString', boulevard.line]], '#5431a7be', 2.3, [4, 3]);
+      stroke([['LineString', boulevard.line]], '#286b79be', 2.3);
+    }
+    if (mentalToggle.checked) {
+      stroke(mentalEdges, '#fffaf0', 6);
+      stroke(mentalEdges, '#aa492b', 3.4, [10, 5]);
     }
     if (toggle.checked) {
       for (const zone of zones) {
@@ -199,6 +205,7 @@
     meta.textContent = themes[place.theme];
     const title = document.createElement('h3');
     title.textContent = place.title;
+    title.tabIndex = -1;
     const address = document.createElement('p');
     address.className = 'place-address';
     address.textContent = place.address;
@@ -293,6 +300,17 @@
     });
   }
   select.addEventListener('change', () => selectPlace(places.find((place) => place.id === select.value), true));
+  for (const link of document.querySelectorAll('a[data-place]')) {
+    link.addEventListener('click', (event) => {
+      const place = places.find(({ id }) => id === link.dataset.place);
+      if (!place || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!visiblePlaces().includes(place)) filters.find(({ dataset }) => dataset.filter === 'all').click();
+      selectPlace(place, true);
+      document.querySelector('#map').scrollIntoView({ block: 'start' });
+      card.querySelector('h3').focus({ preventScroll: true });
+    });
+  }
   for (const [control, direction] of [['#prev-place', -1], ['#next-place', 1]]) {
     document.querySelector(control).addEventListener('click', () => {
       const entries = visiblePlaces();
@@ -311,6 +329,10 @@
     requestRender();
   });
   toggle.addEventListener('change', requestRender);
+  mentalToggle.addEventListener('change', () => {
+    mentalNote.hidden = !mentalToggle.checked;
+    requestRender();
+  });
 
   viewport.tabIndex = 0;
   viewport.addEventListener('keydown', (event) => {
