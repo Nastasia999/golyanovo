@@ -80,16 +80,16 @@
     context.setLineDash([]);
   }
 
-  function label(lines, coordinates, color, size, weight = 800, angle = 0) {
+  function label(lines, coordinates, color, size, weight, angle = 0) {
     const [x, y] = project(coordinates);
     context.save();
     context.translate(x, y);
     context.rotate(angle);
-    context.font = weight + ' ' + size + 'px Manrope, sans-serif';
+    context.font = weight + ' ' + size + 'px Oswald, "Arial Narrow", sans-serif';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    context.lineWidth = 2.4;
-    context.strokeStyle = '#fffaf0c9';
+    context.lineWidth = 2.5;
+    context.strokeStyle = '#fbf9f4db';
     context.fillStyle = color;
     for (const [index, line] of lines.entries()) {
       const lineY = (index - (lines.length - 1) / 2) * (size + 3);
@@ -118,31 +118,31 @@
     const { layers, boundary, roads } = model;
     const isDetailed = state.zoom > 2.1;
 
-    fill(layers.green, '#dbe4d0');
-    fill(boundary, '#f2eee4');
+    fill(boundary, '#f1eadc');
     if (toggle.checked) {
       context.save();
       context.clip(pathFor(boundary), 'evenodd');
       for (const zone of zones) {
         const shape = [['Polygon', [zone.outline]]];
         fill(shape, zone.tone);
-        if (state.zone === zone.id) stroke(shape, '#34564caa', 1.35, [4, 4]);
+        if (state.zone === zone.id) stroke(shape, '#1c6b62', 1.75, [5, 4]);
       }
       context.restore();
     }
-    fill(layers.green, '#b8ccaa65');
-    fill(layers.building, '#695b7731');
-    fill(layers.sport, '#9cb788a1');
-    fill(layers.water, '#a7ccd5');
-    stroke(layers.water, '#43808b88', 1);
-    stroke(layers.path, '#fffdf5', .85, [2, 2]);
-    stroke(layers.local, '#fffdf7dd', isDetailed ? 2 : 1);
-    stroke(layers.main, '#a699a359', isDetailed ? 4.3 : 3.2);
-    stroke(layers.main, '#fffdf7', isDetailed ? 3.15 : 2.15);
-    stroke(layers.artery, '#aa9aa4a2', isDetailed ? 5.3 : 3.8);
-    stroke(layers.artery, '#f9f5ee', isDetailed ? 4 : 2.75);
-    stroke(layers.rail, '#6e647f91', 1.25, [2, 3]);
-    stroke(boundary, '#62574d', 1.65, [4, 4]);
+    fill(layers.green, '#78986765');
+    fill(layers.building, '#64534438');
+    fill(layers.sport, '#79a38585');
+    fill(layers.water, '#70afba');
+    stroke(layers.water, '#2f6f7e', 1);
+    stroke(layers.path, '#fbf9f4', .95, [2, 2]);
+    stroke(layers.local, '#fbf9f4dd', isDetailed ? 2 : 1.1);
+    stroke(layers.main, '#998d7759', isDetailed ? 4.3 : 3.2);
+    stroke(layers.main, '#fbf9f4', isDetailed ? 3.15 : 2.15);
+    stroke(layers.artery, '#74675394', isDetailed ? 5.3 : 3.8);
+    stroke(layers.artery, '#fbf9f4', isDetailed ? 4 : 2.75);
+    stroke(layers.rail, '#5b675a', 1.25, [2, 3]);
+    stroke(boundary, '#f3efe6', 3.75);
+    stroke(boundary, '#2e4a35', 1.75, [5, 4]);
 
     const streetColor = state.topic === 'street' ? '#3d7759b0' : '#3d77597a';
     const highlighted = state.topic === 'street' ? visiblePlaces() : [state.place];
@@ -151,21 +151,23 @@
     }
     const boulevard = places.find((place) => place.id === 'boulevard');
     if (state.topic !== 'history') {
-      stroke([['LineString', boulevard.line]], '#286b79be', 2.3);
+      stroke([['LineString', boulevard.line]], '#2f6f7e', 2.3);
     }
     if (mentalToggle.checked) {
-      stroke(mentalEdges, '#fffaf0', 6);
-      stroke(mentalEdges, '#aa492b', 3.4, [10, 5]);
+      stroke(mentalEdges, '#fbf9f4', 6);
+      stroke(mentalEdges, '#b4532e', 3.4, [10, 5]);
     }
     if (toggle.checked) {
       for (const zone of zones) {
-        const [x] = project(zone.label);
-        if (x > 55 && x < width - 55) label(zone.mapLabel, zone.label, '#54536a', width > 580 ? 11 : 9);
+        const [x, y] = project(zone.label);
+        if (x > 65 && x < width - 65 && y > 16 && y < height - 22) {
+          label(zone.mapLabel, zone.label, '#2e4a35', width > 580 ? 14 : 11, 600);
+        }
       }
     }
     if (width > 550 || isDetailed) {
-      label(['Байкальская'], [37.7914,55.81535], '#716879', 10, 700, .12);
-      label(['МКАД'], [37.8432,55.8168], '#655c70', 10, 800, -.99);
+      label(['Байкальская'], [37.7914,55.81535], '#62574d', 11, 500, .12);
+      label(['МКАД'], [37.8432,55.8168], '#62574d', 11, 600, -.99);
     }
 
     const shown = new Set(visiblePlaces());
@@ -182,7 +184,7 @@
         context.moveTo(x, y);
         context.lineTo(...xy);
         context.lineWidth = 1.5;
-        context.strokeStyle = '#62516e';
+        context.strokeStyle = '#62574d';
         context.stroke();
       }
     }
