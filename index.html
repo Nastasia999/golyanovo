@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="Карта Гольянова. Местные улицы, криминальная репутация и городские доминанты на востоке Москвы.">
+  <title>Гольяново — карта района</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/map-data.js"></script>
+  <script defer src="places.js"></script>
+  <script defer src="map.js"></script>
+</head>
+<body>
+  <a class="skip" href="#map">К карте</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#top" aria-label="Гольяново, начало страницы"><span class="fish" aria-hidden="true"><i></i><i></i></span> АТЛАС РАЙОНА</a>
+    <nav aria-label="Разделы">
+      <a href="#map">Карта</a>
+      <a href="#archive">Истории</a>
+      <a href="#sources">Источники</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> МОСКВА · ВОСТОЧНЫЙ ОКРУГ</p>
+        <h1 id="title">Гольяново<span>.</span></h1>
+        <p class="hero-lede">Дальневосточные названия, память о девяностых и новые места встречи у МКАД.</p>
+        <a class="primary" href="#map">Открыть карту <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-image">
+        <img src="assets/pond.webp" alt="Гольяновский пруд, дорожки вокруг него и соседние жилые кварталы" width="1250" height="625" fetchpriority="high">
+        <figcaption>Гольяновский пруд, 2021 <a href="https://www.mos.ru/news/item/98448073/">Фото mos.ru</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="map-section wrap" id="map" aria-labelledby="map-title">
+      <div class="section-head">
+        <h2 id="map-title">Карта района</h2>
+        <p>Выберите тему и откройте точку на карте.</p>
+      </div>
+      <div class="map-layout">
+        <div class="map-main">
+          <div class="map-toolbar">
+            <div class="filters" role="group" aria-label="Темы карты">
+              <button type="button" class="filter" data-filter="all" aria-pressed="true">Все места</button>
+              <button type="button" class="filter" data-filter="history" aria-pressed="false"><i class="swatch history"></i> Память и репутация</button>
+              <button type="button" class="filter" data-filter="street" aria-pressed="false"><i class="swatch street"></i> Свои улицы</button>
+              <button type="button" class="filter" data-filter="anchor" aria-pressed="false"><i class="swatch anchor"></i> Доминанты</button>
+            </div>
+          </div>
+          <div class="map-frame">
+            <div class="map-viewport" id="map-viewport" aria-label="Интерактивная карта Гольянова">
+              <canvas id="cartography" aria-hidden="true"></canvas>
+              <div id="markers" class="markers" role="group" aria-label="Места на карте"></div>
+              <div class="north" aria-hidden="true"><span>↑</span> С</div>
+              <div class="map-controls" role="group" aria-label="Управление картой">
+                <button type="button" data-map-action="in" aria-label="Приблизить" title="Приблизить">+</button>
+                <button type="button" data-map-action="out" aria-label="Отдалить" title="Отдалить">−</button>
+              </div>
+              <div class="map-scale" id="map-scale" aria-hidden="true"></div>
+              <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+            </div>
+            <div class="map-bottom">
+              <button type="button" class="plain" data-map-action="reset">Весь район <span aria-hidden="true">↗</span></button>
+              <label class="zone-toggle"><input type="checkbox" id="show-zones" checked> Показать зоны</label>
+            </div>
+          </div>
+        </div>
+        <aside class="map-aside" aria-label="Карточки мест">
+          <div id="place-card" class="place-card" aria-live="polite"></div>
+          <div class="place-picker">
+            <label for="place-select">Места на карте</label>
+            <div class="place-nav">
+              <button type="button" id="prev-place" aria-label="Предыдущее место">←</button>
+              <select id="place-select"></select>
+              <button type="button" id="next-place" aria-label="Следующее место">→</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <noscript><p>Для интерактивной карты включите JavaScript. Истории и источники доступны ниже.</p></noscript>
+      <div class="zoning">
+        <div>
+          <h3>Четыре части района</h3>
+          <p>Границы зон условны. Они показывают, как устроена жизнь района.</p>
+        </div>
+        <div id="zones" class="zone-list" role="group" aria-label="Зоны Гольянова"></div>
+      </div>
+    </section>
+
+    <section class="archive wrap" id="archive" aria-labelledby="archive-title">
+      <div class="section-head">
+        <h2 id="archive-title">Истории места</h2>
+        <p>Газетная хроника, уличные находки и места, где район меняется.</p>
+      </div>
+      <div class="stories">
+        <article class="story story-history">
+          <p class="eyebrow"><i class="swatch history"></i> ПАМЯТЬ И РЕПУТАЦИЯ</p>
+          <h3>Как закрепился ярлык</h3>
+          <p>В 1990-х «Коммерсантъ» писал об измайловско-гольяновской группировке. В 2014-м московские СМИ перепечатали зарубежный туристический антирейтинг. Так образ «опасного района» получил новую жизнь.</p>
+          <p><strong>Версия о расселении.</strong> Документов о том, что Гольяново целенаправленно заселяли бывшими заключёнными, в открытых источниках не найдено. Версия остаётся частью устных рассказов о районе.</p>
+          <div class="story-links">
+            <a href="https://www.kommersant.ru/doc/106158">Хроника 1995 года ↗</a>
+            <a href="https://www.m24.ru/articles/14052014/44737">Публикация 2014 года ↗</a>
+          </div>
+        </article>
+        <article class="story story-street">
+          <p class="eyebrow"><i class="swatch street"></i> СВОИ УЛИЦЫ</p>
+          <h3>География на табличках</h3>
+          <p>Таблички на Байкальской, Уссурийской, Сахалинской и Хабаровской складываются в карту Сибири и Дальнего Востока. На Байкальской за дворами жилых домов сохранились каменный храм и ворота с фрагментом ограды XIX века.</p>
+          <p>У Красноярской другая примета. Рядом с новыми спортивными площадками построили две голубятни, продолжив местную традицию.</p>
+          <div class="story-links">
+            <a href="https://ru.djvu.online/file/Dpi5haexEqXmI">Справочник улиц ↗</a>
+            <a href="https://newsvostok.ru/sportivnyj-bulvar-poyavilsya-v-golyanove/">Репортаж с Красноярской ↗</a>
+          </div>
+        </article>
+        <article class="story story-anchor">
+          <p class="eyebrow"><i class="swatch anchor"></i> ДОМИНАНТЫ</p>
+          <h3>От автовокзала до кольцевой</h3>
+          <p>У метро «Щёлковская» автобусы поднимаются по эстакаде к перронам шестого этажа. На восточном фасаде комплекса можно увидеть мозаику «Моя Родина», перенесённую из зала ожидания старого вокзала.</p>
+          <p>На другом краю района спортивный бульвар занимает полосу между Красноярской и МКАД. Там появились памп-трек, площадки для игр и прогулочные дорожки у прудов.</p>
+          <div class="story-links">
+            <a href="https://schelkovsky-trc.ru/press/panno-na-mfk-shchelkovskiy-zashchitili-specialnym-steklom">История мозаики ↗</a>
+            <a href="https://www.sobyanin.ru/blagoustroistvo-2024-vostochnyi-okrug">О благоустройстве ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sources wrap" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Источники и метод</h2>
+      <details>
+        <summary>Как собрана карта</summary>
+        <p>В основе карты граница района и геоданные OpenStreetMap. Четыре авторские зоны проведены по крупным улицам, краю леса и полосе МКАД. Точки показывают здания, бывшие адреса или репрезентативные участки улиц. Они не описывают точные границы объектов.</p>
+        <p>Исследование основано на городских документах, местной прессе и архивной журналистике. Состояние объектов сверено по открытым публикациям. Полевой обход и интервью для проекта не проводились.</p>
+      </details>
+      <details>
+        <summary>Документы, хроника и фото</summary>
+        <ul>
+          <li><a href="https://golyanovo.org/municzipalnyj-okrug/hisrory/">Муниципальная историческая справка</a> и <a href="https://golyanovo.org/municzipalnyj-okrug/ofitsialnaya-simvolika/">символика с двумя гольянами</a>.</li>
+          <li><a href="https://www.kommersant.ru/doc/330120">Судебный репортаж «Коммерсанта», 2002</a>, <a href="https://mr.moscow/lokomotiv-shhelkovskaya-ochen-priyatnoe-golyanovo/">прогулка «Моего района», 2025</a> и <a href="https://riamo.ru/articles/istorii/hozhu-s-nozhom-boyatsya-ne-sobirayus-moskvichi-o-zhizni-v-golyanove-xl/">интервью РИАМО о репутации района</a>.</li>
+          <li><a href="https://www.mos.ru/upload/documents/files/6450/AktGolyanovomkr345doroga_3009.pdf#page=36">Городская экспертиза со сведениями об ансамбле храма</a> и <a href="https://www.mos.ru/upload/documents/files/1870/Kyrganskaya1Gakt%282%29.pdf#page=12">археологическая справка о бывших деревнях</a>.</li>
+          <li><a href="https://www.openstreetmap.org/relation/1319142">Граница района и картографическая основа OpenStreetMap</a>. <a href="https://www.openstreetmap.org/copyright">Условия ODbL</a>.</li>
+          <li><a href="https://www.mos.ru/news/item/98448073/">Фото Гольяновского парка, mos.ru, 2021</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Фото уменьшено для сайта.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer class="footer wrap">
+    <span>Гольяново · Учебный проект по брендингу городов</span>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>
